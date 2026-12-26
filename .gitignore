@@ -1,2 +1,1552 @@
 # Google App Engine generated folder
 appengine-generated/
+<!DOCTYPE html>
+<html lang="ru" data-theme="cathedral">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Сапёр — Тени Собора</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== ТЕМЫ ===== */
+    :root, [data-theme="cathedral"] {
+      --bg: #0e0d10;
+      --bg-grad: radial-gradient(circle at 50% 0%, #242129 0%, #0e0d10 70%);
+      --panel: #17151b;
+      --panel-2: #1f1c24;
+      --cell-closed: #24212b;
+      --cell-closed-hover: #2f2b38;
+      --cell-open: #121015;
+      --border: rgba(212, 200, 180, 0.22);
+      --border-strong: rgba(212, 200, 180, 0.45);
+      --text: #eae3d5;
+      --text-dim: rgba(234, 227, 213, 0.62);
+      --accent: #d4c8b4;
+      --accent-soft: rgba(212, 200, 180, 0.14);
+      --danger: #b8424b;
+      --win: #c9b07a;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+    }
+
+    [data-theme="manuscript"] {
+      --bg: #14100c;
+      --bg-grad: radial-gradient(circle at 50% 0%, #2d2318 0%, #14100c 72%);
+      --panel: #1f1812;
+      --panel-2: #2a2118;
+      --cell-closed: #30261c;
+      --cell-closed-hover: #3d3124;
+      --cell-open: #16110d;
+      --border: rgba(208, 173, 108, 0.28);
+      --border-strong: rgba(208, 173, 108, 0.56);
+      --text: #f0e2c4;
+      --text-dim: rgba(240, 226, 196, 0.65);
+      --accent: #d4af6a;
+      --accent-soft: rgba(212, 175, 106, 0.16);
+      --danger: #c44a3d;
+      --win: #e0be78;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.68);
+    }
+
+    [data-theme="velvet"] {
+      --bg: #14090c;
+      --bg-grad: radial-gradient(circle at 50% 0%, #33131c 0%, #14090c 72%);
+      --panel: #210e14;
+      --panel-2: #2c131b;
+      --cell-closed: #341720;
+      --cell-closed-hover: #441e2a;
+      --cell-open: #16090d;
+      --border: rgba(220, 176, 160, 0.25);
+      --border-strong: rgba(220, 176, 160, 0.5);
+      --text: #f4e4e1;
+      --text-dim: rgba(244, 228, 225, 0.62);
+      --accent: #d99b8c;
+      --accent-soft: rgba(217, 155, 140, 0.16);
+      --danger: #e05260;
+      --win: #e6c28f;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.72);
+    }
+
+    [data-theme="necropolis"] {
+      --bg: #080d12;
+      --bg-grad: radial-gradient(circle at 50% 0%, #152430 0%, #080d12 72%);
+      --panel: #0f1820;
+      --panel-2: #16222d;
+      --cell-closed: #1b2835;
+      --cell-closed-hover: #243547;
+      --cell-open: #0a1016;
+      --border: rgba(154, 192, 204, 0.24);
+      --border-strong: rgba(154, 192, 204, 0.48);
+      --text: #dce8ed;
+      --text-dim: rgba(220, 232, 237, 0.6);
+      --accent: #8fb8c7;
+      --accent-soft: rgba(143, 184, 199, 0.16);
+      --danger: #c45661;
+      --win: #a8d4d4;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.72);
+    }
+
+    [data-theme="emerald"] {
+      --bg: #0d1512;
+      --bg-grad: radial-gradient(circle at 50% 0%, #173026 0%, #0d1512 72%);
+      --panel: #14221c;
+      --panel-2: #1b2e26;
+      --cell-closed: #1f362c;
+      --cell-closed-hover: #29473a;
+      --cell-open: #0e1713;
+      --border: rgba(173, 198, 152, 0.26);
+      --border-strong: rgba(196, 178, 122, 0.52);
+      --text: #e7efe8;
+      --text-dim: rgba(231, 239, 232, 0.64);
+      --accent: #59b389;
+      --accent-soft: rgba(89, 179, 137, 0.18);
+      --danger: #c45a52;
+      --win: #d4b978;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.7);
+    }
+
+    /* ===== БАЗА ===== */
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--text);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 20px 20px;
+      opacity: 0.55;
+      z-index: 0;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      height: 100dvh;
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: max(12px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ===== ДЕКОРАТИВНЫЕ УГОЛКИ ===== */
+    .ornate {
+      position: relative;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--panel) 0%, rgba(0,0,0,0.22) 100%);
+      box-shadow: var(--shadow);
+    }
+    .ornate::before, .ornate::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--accent);
+      pointer-events: none;
+      opacity: 0.85;
+    }
+    .ornate::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+    .ornate::after  { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+    /* ===== ВЕРХНЯЯ ПАНЕЛЬ ===== */
+    .header {
+      flex-shrink: 0;
+      padding: 10px 12px 10px 14px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .header-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-left: 42px; /* запас под кнопку закрытия в мобильном просмотрщике */
+    }
+    @media (min-width: 640px) {
+      .header-row-top { padding-left: 0; }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+      min-width: 0;
+    }
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-family: 'Great Vibes', cursive;
+      font-size: 13px;
+      color: var(--accent);
+      opacity: 0.85;
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-icon {
+      height: 36px;
+      min-width: 36px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.12s;
+    }
+    .btn-icon:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .btn-icon:active { transform: scale(0.96); }
+    .btn-icon svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .btn-label-hide-sm { display: none; }
+    @media (min-width: 520px) {
+      .btn-label-hide-sm { display: inline; }
+    }
+
+    /* Строка селектов */
+    .header-row-selects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .select-trigger {
+      height: 38px;
+      width: 100%;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      min-width: 0;
+    }
+    .select-trigger:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .select-trigger-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .select-trigger .chevron {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: var(--accent);
+      transition: transform 0.25s ease;
+    }
+    .select-trigger[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+
+    /* Строка статуса и инструментов */
+    .header-row-game {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .stat-pill {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+    .stat-pill svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--accent); }
+
+    .mode-switch {
+      display: inline-flex;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      overflow: hidden;
+      flex: 1 1 auto;
+      max-width: 210px;
+      height: 36px;
+    }
+    .mode-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      padding: 0 6px;
+    }
+    .mode-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .mode-btn.active {
+      background: var(--accent-soft);
+      color: var(--text);
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
+    .btn-restart {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-restart:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .btn-restart svg { width: 15px; height: 15px; flex-shrink: 0; color: var(--accent); }
+
+    /* ===== ИГРОВАЯ ОБЛАСТЬ ===== */
+    .board-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 4px;
+    }
+
+    .board-frame {
+      padding: 8px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    .board {
+      display: grid;
+      gap: 3px;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .cell {
+      width: var(--cell-size, 36px);
+      height: var(--cell-size, 36px);
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--cell-closed);
+      color: var(--text);
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: calc(var(--cell-size, 36px) * 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.14s, transform 0.1s, border-color 0.14s;
+      position: relative;
+    }
+    .cell:hover:not(.open) {
+      background: var(--cell-closed-hover);
+      border-color: var(--border-strong);
+    }
+    .cell:active:not(.open) { transform: scale(0.92); }
+    .cell.open {
+      background: var(--cell-open);
+      border-color: rgba(255,255,255,0.06);
+      cursor: default;
+    }
+    .cell.mine-hit {
+      background: rgba(184, 66, 75, 0.35);
+      border-color: var(--danger);
+    }
+    .cell.flagged {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .cell svg {
+      width: 68%;
+      height: 68%;
+      pointer-events: none;
+    }
+
+    .num-1 { color: #8cb8d6; }
+    .num-2 { color: #7ec49c; }
+    .num-3 { color: #d97c7c; }
+    .num-4 { color: #b999d6; }
+    .num-5 { color: #d6a46c; }
+    .num-6 { color: #7cc4c4; }
+    .num-7 { color: #e2d9c8; }
+    .num-8 { color: #9aa0a6; }
+
+    /* Анимация взмаха посоха */
+    @keyframes staffFlash {
+      0% { transform: scale(0.85) rotate(-18deg); opacity: 0.9; }
+      100% { transform: scale(1.15) rotate(12deg); opacity: 0; }
+    }
+    .staff-fx {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      color: var(--accent);
+      animation: staffFlash 0.38s ease-out forwards;
+    }
+
+    /* ===== МОДАЛЬНЫЕ ОКНА ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      padding: 20px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .modal-title {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      margin: 0;
+      color: var(--text);
+    }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { border-color: var(--accent); color: var(--text); }
+
+    /* Карточки выбора сложности и тем */
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .option-card {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Cormorant Garamond', serif;
+      transition: border-color 0.2s, background 0.2s, transform 0.12s;
+    }
+    .option-card:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .option-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .option-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .option-name { font-family: 'Cinzel', serif; font-size: 14px; font-weight: 600; color: var(--text); }
+    .option-meta { font-size: 14px; color: var(--text-dim); display: inline-flex; align-items: center; gap: 6px; }
+    .option-meta svg { width: 14px; height: 14px; color: var(--accent); }
+
+    .option-marker {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    .diamond {
+      width: 8px;
+      height: 8px;
+      border: 1.5px solid var(--text-dim);
+      transform: rotate(45deg);
+    }
+
+    .swatches {
+      display: inline-flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .swatch {
+      width: 14px;
+      height: 28px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    /* Формы профиля */
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 15px; color: var(--text-dim); }
+    .field input {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--cell-open);
+      color: var(--text);
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--accent); }
+
+    .btn-primary {
+      height: 42px;
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.12s;
+    }
+    .btn-primary:hover { background: rgba(255,255,255,0.16); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text-dim);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .login-box {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px dashed var(--accent);
+      background: var(--cell-open);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .login-code {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    /* Таблица рекордов */
+    table.records {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+    table.records th, table.records td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    table.records th {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 24px 12px;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--text-dim);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+    }
+    .status-text {
+      text-align: center;
+      font-size: 17px;
+      color: var(--text-dim);
+      margin: 0;
+    }
+    .small-hint {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin: 0;
+    }
+    .error-text {
+      color: #e06c75;
+      font-size: 14px;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+    <header class="header ornate">
+      <div class="header-row-top">
+        <div class="brand">
+          <svg class="brand-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="6" r="3.5" />
+            <circle cx="12" cy="6" r="1.1" fill="currentColor" />
+            <path d="M12 9.5V22" />
+            <path d="M8.5 13h7" />
+          </svg>
+          <div class="brand-text">
+            <span class="brand-title">ТЕНИ СОБОРА</span>
+            <span class="brand-sub">Gothic Minesweeper</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="btn-icon" id="btnRecords" title="Книга Рекордов" aria-label="Рейтинг">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+              <path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+            </svg>
+            <span class="btn-label-hide-sm">Рейтинг</span>
+          </button>
+
+          <button class="btn-icon" id="btnProfile" title="Профиль игрока" aria-label="Профиль">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4" /><path d="M20 21a8 8 0 0 0-16 0" />
+            </svg>
+            <span id="profileBtnLabel">Войти</span>
+          </button>
+
+          <button class="btn-icon" id="btnSound" title="Звук" aria-label="Звук">
+            <svg id="soundIconOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg id="soundIconOff" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" /><line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-row-selects">
+        <button class="select-trigger" id="btnDifficulty" aria-haspopup="dialog" aria-expanded="false">
+          <span class="select-trigger-text" id="difficultyLabel">Новичок (7×7 · 6)</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+
+        <button class="select-trigger" id="btnTheme" aria-haspopup="dialog" aria-expanded="false">
+          <span class="select-trigger-text" id="themeLabel">Готический собор</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="header-row-game">
+        <div class="stat-pill" title="Осталось летучих мышей">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 11c.5-1 1-2.5 1-2.5l1 2c2-1 4-2.5 8-2.5-2 2-3 4-3 6-1.5-1-3-1-4 0-1-1-2-1-3 0-1-1-2-1-3 0-1-1-2.5-1-4 0 0-2-1-4-3-6 4 0 6 1.5 8 2.5l1-2s.5 1.5 1 2.5Z" />
+          </svg>
+          <span id="minesLeft">6</span>
+        </div>
+
+        <div class="mode-switch" role="group" aria-label="Инструмент">
+          <button class="mode-btn active" id="modeStaff" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <circle cx="12" cy="6" r="3" />
+              <path d="M12 9v12" />
+            </svg>
+            <span>Посох</span>
+          </button>
+          <button class="mode-btn" id="modeSeal" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="8" />
+              <path d="M12 4v16M4 12h16M7 7l10 10M17 7L7 17" />
+            </svg>
+            <span>Печать</span>
+          </button>
+        </div>
+
+        <div class="stat-pill" title="Время">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <polyline points="12 7 12 12 15.5 14" />
+          </svg>
+          <span id="timer">00:00</span>
+        </div>
+
+        <button class="btn-restart" id="btnRestart" type="button" title="Начать заново">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span class="btn-label-hide-sm">Заново</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ИГРОВОЕ ПОЛЕ -->
+    <main class="board-stage" id="boardStage">
+      <div class="board-frame ornate">
+        <div class="board" id="board" aria-label="Игровое поле Сапёра"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: СЛОЖНОСТЬ -->
+  <div class="modal-backdrop" id="difficultyModal" role="dialog" aria-modal="true" aria-labelledby="diffTitle">
+    <div class="modal ornate">
+      <div class="modal-header">
+        <h2 class="modal-title" id="diffTitle">Выбор сложности</h2>
+        <button class="modal-close" data-close="difficultyModal" aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="option-list" id="difficultyList"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: ТЕМЫ -->
+  <div class="modal-backdrop" id="themeModal" role="dialog" aria-modal="true" aria-labelledby="themeTitle">
+    <div class="modal ornate">
+      <div class="modal-header">
+        <h2 class="modal-title" id="themeTitle">Выбор темы</h2>
+        <button class="modal-close" data-close="themeModal" aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="option-list" id="themeList"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: РЕКОРДЫ -->
+  <div class="modal-backdrop" id="recordsModal" role="dialog" aria-modal="true" aria-labelledby="recTitle">
+    <div class="modal ornate">
+      <div class="modal-header">
+        <h2 class="modal-title" id="recTitle">Книга Рекордов</h2>
+        <button class="modal-close" data-close="recordsModal" aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="tabs" id="recordsTabs"></div>
+      <div id="recordsBody"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: ПРОФИЛЬ / РЕГИСТРАЦИЯ -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profTitle">
+    <div class="modal ornate">
+      <div class="modal-header">
+        <h2 class="modal-title" id="profTitle">Летопись игрока</h2>
+        <button class="modal-close" data-close="profileModal" aria-label="Закрыть">&times;</button>
+      </div>
+      <div id="profileContent"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: ИТОГ ИГРЫ -->
+  <div class="modal-backdrop" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+    <div class="modal ornate">
+      <div class="modal-header">
+        <h2 class="modal-title" id="resTitle">Итог</h2>
+        <button class="modal-close" data-close="resultModal" aria-label="Закрыть">&times;</button>
+      </div>
+      <p class="status-text" id="resText"></p>
+      <button class="btn-primary" id="resPlayAgain" type="button">Играть снова</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // ===== НАСТРОЙКИ =====
+      const DIFFICULTIES = [
+        { id: 'novice', name: 'Новичок', size: 7, mines: 6 },
+        { id: 'apprentice', name: 'Ученик', size: 9, mines: 12 },
+        { id: 'master', name: 'Магистр', size: 11, mines: 20 },
+        { id: 'inquisitor', name: 'Инквизитор', size: 13, mines: 30 },
+        { id: 'archmage', name: 'Архимаг', size: 16, mines: 50 },
+      ];
+
+      const THEMES = [
+        {
+          id: 'cathedral',
+          name: 'Готический собор',
+          desc: 'Тёмный камень, серебро и тени сводов',
+          swatches: ['#0e0d10', '#24212b', '#d4c8b4']
+        },
+        {
+          id: 'manuscript',
+          name: 'Исторический манускрипт',
+          desc: 'Сепия, старый пергамент и позолота',
+          swatches: ['#14100c', '#30261c', '#d4af6a']
+        },
+        {
+          id: 'velvet',
+          name: 'Бордовый бархат',
+          desc: 'Винный мрак, медь и восковые печати',
+          swatches: ['#14090c', '#341720', '#d99b8c']
+        },
+        {
+          id: 'necropolis',
+          name: 'Лунный некрополь',
+          desc: 'Холодный сланец, туман и лунный свет',
+          swatches: ['#080d12', '#1b2835', '#8fb8c7']
+        },
+        {
+          id: 'emerald',
+          name: 'Изумрудный сад',
+          desc: 'Мох, тёмный малахит и старое золото',
+          swatches: ['#0d1512', '#1f362c', '#59b389']
+        }
+      ];
+
+      const DEMO_LOGINS = new Set(['#GOTH-1042', '#ARCH-2319', '#NOCT-7710', '#CATH-4108', '#MORT-5521']);
+      const LOGIN_PREFIXES = ['GOTH', 'ARCH', 'NOCT', 'CATH', 'UMBR', 'VESP'];
+
+      // SVG-иконки для клеток и маркеров
+      const SVG_BAT = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 11c.5-1 1-2.5 1-2.5l1 2c2-1 4-2.5 8-2.5-2 2-3 4-3 6-1.5-1-3-1-4 0-1-1-2-1-3 0-1-1-2-1-3 0-1-1-2.5-1-4 0 0-2-1-4-3-6 4 0 6 1.5 8 2.5l1-2s.5 1.5 1 2.5Z"/></svg>`;
+      const SVG_SEAL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16M7 7l10 10M17 7L7 17"/></svg>`;
+      const SVG_STAFF = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="6" r="3"/><path d="M12 9v12"/></svg>`;
+
+      // ===== ХРАНИЛИЩЕ =====
+      const STORE = {
+        theme: 'gm_theme',
+        diff: 'gm_diff',
+        sound: 'gm_sound',
+        user: 'gm_user',
+        users: 'gm_users',
+        records: 'gm_records'
+      };
+
+      const loadJSON = (key, fallback) => {
+        try {
+          const v = localStorage.getItem(key);
+          return v ? JSON.parse(v) : fallback;
+        } catch { return fallback; }
+      };
+      const saveJSON = (key, val) => {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+      };
+
+      // ===== СОСТОЯНИЕ =====
+      let state = {
+        diffId: localStorage.getItem(STORE.diff) || 'novice',
+        themeId: localStorage.getItem(STORE.theme) || 'cathedral',
+        soundOn: localStorage.getItem(STORE.sound) !== '0',
+        mode: 'staff', // 'staff' | 'seal'
+        board: [],
+        rows: 7,
+        cols: 7,
+        mines: 6,
+        started: false,
+        gameOver: false,
+        won: false,
+        flags: 0,
+        revealed: 0,
+        seconds: 0,
+        timerId: null,
+        recordsTab: 'novice',
+        profileTab: 'register' // 'register' | 'login'
+      };
+
+      // ===== ЭЛЕМЕНТЫ =====
+      const el = {
+        board: document.getElementById('board'),
+        boardStage: document.getElementById('boardStage'),
+        minesLeft: document.getElementById('minesLeft'),
+        timer: document.getElementById('timer'),
+        modeStaff: document.getElementById('modeStaff'),
+        modeSeal: document.getElementById('modeSeal'),
+        btnRestart: document.getElementById('btnRestart'),
+        btnDifficulty: document.getElementById('btnDifficulty'),
+        btnTheme: document.getElementById('btnTheme'),
+        difficultyLabel: document.getElementById('difficultyLabel'),
+        themeLabel: document.getElementById('themeLabel'),
+        difficultyList: document.getElementById('difficultyList'),
+        themeList: document.getElementById('themeList'),
+        btnRecords: document.getElementById('btnRecords'),
+        btnProfile: document.getElementById('btnProfile'),
+        profileBtnLabel: document.getElementById('profileBtnLabel'),
+        btnSound: document.getElementById('btnSound'),
+        soundIconOn: document.getElementById('soundIconOn'),
+        soundIconOff: document.getElementById('soundIconOff'),
+        recordsTabs: document.getElementById('recordsTabs'),
+        recordsBody: document.getElementById('recordsBody'),
+        profileContent: document.getElementById('profileContent'),
+        resTitle: document.getElementById('resTitle'),
+        resText: document.getElementById('resText'),
+        resPlayAgain: document.getElementById('resPlayAgain'),
+      };
+
+      // ===== ЗВУК (Web Audio API) =====
+      let audioCtx = null;
+      function playTone(freq, dur, type = 'sine', vol = 0.08) {
+        if (!state.soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch {}
+      }
+      const sfx = {
+        open: () => playTone(320, 0.09, 'triangle', 0.06),
+        seal: () => playTone(210, 0.11, 'sine', 0.07),
+        hit: () => { playTone(110, 0.35, 'sawtooth', 0.1); setTimeout(() => playTone(75, 0.35, 'sawtooth', 0.09), 90); },
+        win: () => { [440, 554, 659].forEach((f, i) => setTimeout(() => playTone(f, 0.25, 'triangle', 0.08), i * 110)); }
+      };
+
+      // ===== УТИЛИТЫ =====
+      const formatTime = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      const formatDate = (d = new Date()) => `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`;
+      const getCurrentDiff = () => DIFFICULTIES.find(d => d.id === state.diffId) || DIFFICULTIES[0];
+      const getCurrentTheme = () => THEMES.find(t => t.id === state.themeId) || THEMES[0];
+      const getCurrentUser = () => loadJSON(STORE.user, null);
+
+      function getRecords() {
+        const raw = loadJSON(STORE.records, []);
+        const cleaned = raw.filter(r => r && !DEMO_LOGINS.has(r.login));
+        if (cleaned.length !== raw.length) saveJSON(STORE.records, cleaned);
+        return cleaned;
+      }
+
+      function addRecord(diffId, seconds) {
+        const user = getCurrentUser();
+        if (!user) return false;
+        const recs = getRecords();
+        recs.push({
+          diffId,
+          nick: user.nick,
+          login: user.login,
+          time: seconds,
+          date: formatDate()
+        });
+        saveJSON(STORE.records, recs);
+        return true;
+      }
+
+      function generateLogin() {
+        const users = loadJSON(STORE.users, []);
+        for (let i = 0; i < 50; i++) {
+          const pref = LOGIN_PREFIXES[Math.floor(Math.random() * LOGIN_PREFIXES.length)];
+          const num = Math.floor(1000 + Math.random() * 9000);
+          const code = `#${pref}-${num}`;
+          if (!DEMO_LOGINS.has(code) && !users.some(u => u.login === code)) return code;
+        }
+        return `#GOTH-${Date.now().toString().slice(-4)}`;
+      }
+
+      // ===== МОДАЛКИ =====
+      function openModal(id) {
+        document.getElementById(id)?.classList.add('open');
+        if (id === 'difficultyModal') el.btnDifficulty.setAttribute('aria-expanded', 'true');
+        if (id === 'themeModal') el.btnTheme.setAttribute('aria-expanded', 'true');
+      }
+      function closeModal(id) {
+        document.getElementById(id)?.classList.remove('open');
+        if (id === 'difficultyModal') el.btnDifficulty.setAttribute('aria-expanded', 'false');
+        if (id === 'themeModal') el.btnTheme.setAttribute('aria-expanded', 'false');
+      }
+      function closeAllModals() {
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => closeModal(m.id));
+      }
+
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(bg => {
+        bg.addEventListener('click', (e) => {
+          if (e.target === bg) closeModal(bg.id);
+        });
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllModals();
+      });
+
+      // ===== ТЕМЫ И СЛОЖНОСТЬ =====
+      function applyTheme(themeId) {
+        state.themeId = themeId;
+        document.documentElement.setAttribute('data-theme', themeId);
+        localStorage.setItem(STORE.theme, themeId);
+        el.themeLabel.textContent = getCurrentTheme().name;
+      }
+
+      function renderDifficultyList() {
+        el.difficultyList.innerHTML = DIFFICULTIES.map(d => {
+          const active = d.id === state.diffId;
+          return `
+            <button type="button" class="option-card ${active ? 'active' : ''}" data-diff="${d.id}">
+              <div class="option-main">
+                <span class="option-name">${d.name}</span>
+                <span class="option-meta">${d.size}×${d.size} · ${SVG_BAT} ${d.mines} мышей</span>
+              </div>
+              <span class="option-marker">${active ? SVG_SEAL : '<span class="diamond"></span>'}</span>
+            </button>
+          `;
+        }).join('');
+        el.difficultyList.querySelectorAll('[data-diff]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.diffId = btn.dataset.diff;
+            localStorage.setItem(STORE.diff, state.diffId);
+            closeModal('difficultyModal');
+            initGame();
+          });
+        });
+      }
+
+      function renderThemeList() {
+        el.themeList.innerHTML = THEMES.map(t => {
+          const active = t.id === state.themeId;
+          const swatches = t.swatches.map(c => `<span class="swatch" style="background:${c}"></span>`).join('');
+          return `
+            <button type="button" class="option-card ${active ? 'active' : ''}" data-theme-id="${t.id}">
+              <div class="option-main">
+                <span class="option-name">${t.name}</span>
+                <span class="option-meta">${t.desc}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="swatches">${swatches}</div>
+                <span class="option-marker">${active ? SVG_SEAL : '<span class="diamond"></span>'}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+        el.themeList.querySelectorAll('[data-theme-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            applyTheme(btn.dataset.themeId);
+            closeModal('themeModal');
+          });
+        });
+      }
+
+      // ===== РЕКОРДЫ =====
+      function renderRecords() {
+        el.recordsTabs.innerHTML = DIFFICULTIES.map(d => `
+          <button type="button" class="tab-btn ${d.id === state.recordsTab ? 'active' : ''}" data-rtab="${d.id}">${d.name}</button>
+        `).join('');
+        el.recordsTabs.querySelectorAll('[data-rtab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.recordsTab = btn.dataset.rtab;
+            renderRecords();
+          });
+        });
+
+        const list = getRecords()
+          .filter(r => r.diffId === state.recordsTab)
+          .sort((a, b) => a.time - b.time)
+          .slice(0, 10);
+
+        if (!list.length) {
+          el.recordsBody.innerHTML = `<div class="empty-state">Рекордов пока нет. Станьте первым, кто впишет своё имя в летопись!</div>`;
+          return;
+        }
+
+        el.recordsBody.innerHTML = `
+          <table class="records">
+            <thead>
+              <tr><th>#</th><th>Никнейм</th><th>Логин</th><th>Время</th><th>Дата</th></tr>
+            </thead>
+            <tbody>
+              ${list.map((r, i) => `
+                <tr>
+                  <td>${i + 1}</td>
+                  <td>${escapeHtml(r.nick)}</td>
+                  <td style="font-family:'Cinzel',serif;font-size:12px;color:var(--accent)">${escapeHtml(r.login)}</td>
+                  <td style="font-family:'Cinzel',serif">${formatTime(r.time)}</td>
+                  <td style="color:var(--text-dim);font-size:13px">${escapeHtml(r.date)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+      }
+
+      // ===== ПРОФИЛЬ =====
+      function updateProfileButton() {
+        const user = getCurrentUser();
+        el.profileBtnLabel.textContent = user ? user.nick : 'Войти';
+      }
+
+      function renderProfile() {
+        const user = getCurrentUser();
+        if (user) {
+          const myRecs = getRecords().filter(r => r.login === user.login);
+          el.profileContent.innerHTML = `
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="field">
+                <label>Ваш никнейм</label>
+                <div style="font-family:'Cinzel',serif;font-size:18px;">${escapeHtml(user.nick)}</div>
+              </div>
+              <div class="field">
+                <label>Ваш выданный логин для входа</label>
+                <div class="login-box">
+                  <span class="login-code" id="myLoginCode">${escapeHtml(user.login)}</span>
+                  <button type="button" class="btn-icon" id="copyLoginBtn">Копировать</button>
+                </div>
+              </div>
+              <p class="small-hint">Побед в летописи: <strong>${myRecs.length}</strong></p>
+              <button type="button" class="btn-primary" id="logoutBtn">Выйти из профиля</button>
+            </div>
+          `;
+          document.getElementById('copyLoginBtn').addEventListener('click', () => {
+            navigator.clipboard?.writeText(user.login);
+            document.getElementById('copyLoginBtn').textContent = 'Скопировано!';
+          });
+          document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem(STORE.user);
+            updateProfileButton();
+            renderProfile();
+          });
+          return;
+        }
+
+        el.profileContent.innerHTML = `
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="tabs">
+              <button type="button" class="tab-btn ${state.profileTab === 'register' ? 'active' : ''}" id="tabReg">Регистрация</button>
+              <button type="button" class="tab-btn ${state.profileTab === 'login' ? 'active' : ''}" id="tabLog">Вход по логину</button>
+            </div>
+            ${state.profileTab === 'register' ? `
+              <div class="field">
+                <label for="nickInput">Придумайте никнейм</label>
+                <input id="nickInput" type="text" maxlength="20" placeholder="Например: Ворон" />
+              </div>
+              <p class="small-hint">Система автоматически выдаст вам уникальный логин вида <strong>#GOTH-XXXX</strong>.</p>
+              <p class="error-text" id="profErr"></p>
+              <button type="button" class="btn-primary" id="doRegister">Создать профиль</button>
+            ` : `
+              <div class="field">
+                <label for="loginInput">Введите выданный логин</label>
+                <input id="loginInput" type="text" maxlength="12" placeholder="#GOTH-1234" />
+              </div>
+              <p class="error-text" id="profErr"></p>
+              <button type="button" class="btn-primary" id="doLogin">Войти</button>
+            `}
+          </div>
+        `;
+
+        document.getElementById('tabReg').addEventListener('click', () => { state.profileTab = 'register'; renderProfile(); });
+        document.getElementById('tabLog').addEventListener('click', () => { state.profileTab = 'login'; renderProfile(); });
+
+        if (state.profileTab === 'register') {
+          document.getElementById('doRegister').addEventListener('click', () => {
+            const nick = document.getElementById('nickInput').value.trim();
+            if (nick.length < 2) {
+              document.getElementById('profErr').textContent = 'Никнейм должен содержать хотя бы 2 символа.';
+              return;
+            }
+            const login = generateLogin();
+            const userObj = { nick, login };
+            const users = loadJSON(STORE.users, []);
+            users.push(userObj);
+            saveJSON(STORE.users, users);
+            saveJSON(STORE.user, userObj);
+            updateProfileButton();
+            renderProfile();
+          });
+        } else {
+          document.getElementById('doLogin').addEventListener('click', () => {
+            const code = document.getElementById('loginInput').value.trim().toUpperCase();
+            const users = loadJSON(STORE.users, []);
+            const found = users.find(u => u.login.toUpperCase() === code);
+            if (!found) {
+              document.getElementById('profErr').textContent = 'Игрок с таким логином не найден на этом устройстве.';
+              return;
+            }
+            saveJSON(STORE.user, found);
+            updateProfileButton();
+            renderProfile();
+          });
+        }
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+      }
+
+      // ===== ИГРОВАЯ ЛОГИКА =====
+      function stopTimer() {
+        if (state.timerId) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+      function startTimer() {
+        stopTimer();
+        state.timerId = setInterval(() => {
+          state.seconds++;
+          el.timer.textContent = formatTime(state.seconds);
+        }, 1000);
+      }
+
+      function resizeBoard() {
+        const rect = el.boardStage.getBoundingClientRect();
+        const pad = 26; // рамка + отступы
+        const gap = 3;
+        const availW = Math.max(180, rect.width - pad);
+        const availH = Math.max(180, rect.height - pad);
+        const maxCellW = Math.floor((availW - gap * (state.cols - 1)) / state.cols);
+        const maxCellH = Math.floor((availH - gap * (state.rows - 1)) / state.rows);
+        const size = Math.max(18, Math.min(54, maxCellW, maxCellH));
+        el.board.style.setProperty('--cell-size', `${size}px`);
+        el.board.style.gridTemplateColumns = `repeat(${state.cols}, ${size}px)`;
+      }
+
+      function initGame() {
+        stopTimer();
+        const diff = getCurrentDiff();
+        state.rows = diff.size;
+        state.cols = diff.size;
+        state.mines = diff.mines;
+        state.started = false;
+        state.gameOver = false;
+        state.won = false;
+        state.flags = 0;
+        state.revealed = 0;
+        state.seconds = 0;
+
+        el.difficultyLabel.textContent = `${diff.name} (${diff.size}×${diff.size} · ${diff.mines})`;
+        el.minesLeft.textContent = state.mines;
+        el.timer.textContent = '00:00';
+
+        state.board = Array.from({ length: state.rows }, (_, r) =>
+          Array.from({ length: state.cols }, (_, c) => ({
+            r, c, mine: false, open: false, flag: false, count: 0
+          }))
+        );
+
+        renderBoard();
+        resizeBoard();
+      }
+
+      function placeMines(safeR, safeC) {
+        let placed = 0;
+        while (placed < state.mines) {
+          const r = Math.floor(Math.random() * state.rows);
+          const c = Math.floor(Math.random() * state.cols);
+          if (state.board[r][c].mine) continue;
+          if (Math.abs(r - safeR) <= 1 && Math.abs(c - safeC) <= 1) continue;
+          state.board[r][c].mine = true;
+          placed++;
+        }
+        for (let r = 0; r < state.rows; r++) {
+          for (let c = 0; c < state.cols; c++) {
+            if (state.board[r][c].mine) continue;
+            let count = 0;
+            for (let dr = -1; dr <= 1; dr++) {
+              for (let dc = -1; dc <= 1; dc++) {
+                const nr = r + dr, nc = c + dc;
+                if (nr >= 0 && nr < state.rows && nc >= 0 && nc < state.cols && state.board[nr][nc].mine) {
+                  count++;
+                }
+              }
+            }
+            state.board[r][c].count = count;
+          }
+        }
+      }
+
+      function renderBoard() {
+        el.board.innerHTML = '';
+        for (let r = 0; r < state.rows; r++) {
+          for (let c = 0; c < state.cols; c++) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cell';
+            btn.dataset.r = r;
+            btn.dataset.c = c;
+            btn.addEventListener('click', () => handleCellClick(r, c));
+            btn.addEventListener('contextmenu', (e) => {
+              e.preventDefault();
+              toggleFlag(r, c);
+            });
+            el.board.appendChild(btn);
+          }
+        }
+      }
+
+      function getCellEl(r, c) {
+        return el.board.children[r * state.cols + c];
+      }
+
+      function showStaffFx(cellEl) {
+        const fx = document.createElement('span');
+        fx.className = 'staff-fx';
+        fx.innerHTML = SVG_STAFF;
+        cellEl.appendChild(fx);
+        setTimeout(() => fx.remove(), 400);
+      }
+
+      function toggleFlag(r, c) {
+        if (state.gameOver) return;
+        const cell = state.board[r][c];
+        if (cell.open) return;
+        cell.flag = !cell.flag;
+        state.flags += cell.flag ? 1 : -1;
+        el.minesLeft.textContent = state.mines - state.flags;
+        const cellEl = getCellEl(r, c);
+        cellEl.classList.toggle('flagged', cell.flag);
+        cellEl.innerHTML = cell.flag ? SVG_SEAL : '';
+        sfx.seal();
+      }
+
+      function handleCellClick(r, c) {
+        if (state.gameOver) return;
+        if (state.mode === 'seal') {
+          toggleFlag(r, c);
+          return;
+        }
+        const cell = state.board[r][c];
+        if (cell.flag || cell.open) return;
+
+        if (!state.started) {
+          state.started = true;
+          placeMines(r, c);
+          startTimer();
+        }
+
+        showStaffFx(getCellEl(r, c));
+
+        if (cell.mine) {
+          cell.open = true;
+          state.gameOver = true;
+          stopTimer();
+          sfx.hit();
+          revealAllMines(r, c);
+          el.resTitle.textContent = 'Тьма поглотила собор';
+          el.resText.textContent = 'Вы потревожили летучую мышь. Попробуйте снова!';
+          setTimeout(() => openModal('resultModal'), 350);
+          return;
+        }
+
+        sfx.open();
+        revealCell(r, c);
+        checkWin();
+      }
+
+      function revealCell(r, c) {
+        const stack = [[r, c]];
+        while (stack.length) {
+          const [cr, cc] = stack.pop();
+          const cell = state.board[cr][cc];
+          if (cell.open || cell.flag) continue;
+          cell.open = true;
+          state.revealed++;
+          const cellEl = getCellEl(cr, cc);
+          cellEl.classList.add('open');
+          if (cell.count > 0) {
+            cellEl.textContent = cell.count;
+            cellEl.classList.add(`num-${cell.count}`);
+          } else {
+            for (let dr = -1; dr <= 1; dr++) {
+              for (let dc = -1; dc <= 1; dc++) {
+                const nr = cr + dr, nc = cc + dc;
+                if (nr >= 0 && nr < state.rows && nc >= 0 && nc < state.cols) {
+                  if (!state.board[nr][nc].open && !state.board[nr][nc].mine) {
+                    stack.push([nr, nc]);
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      function revealAllMines(hitR, hitC) {
+        for (let r = 0; r < state.rows; r++) {
+          for (let c = 0; c < state.cols; c++) {
+            const cell = state.board[r][c];
+            if (cell.mine) {
+              const cellEl = getCellEl(r, c);
+              cellEl.classList.add('open');
+              if (r === hitR && c === hitC) cellEl.classList.add('mine-hit');
+              cellEl.innerHTML = SVG_BAT;
+            }
+          }
+        }
+      }
+
+      function checkWin() {
+        const totalSafe = state.rows * state.cols - state.mines;
+        if (state.revealed === totalSafe) {
+          state.gameOver = true;
+          state.won = true;
+          stopTimer();
+          sfx.win();
+          const saved = addRecord(state.diffId, state.seconds);
+          el.resTitle.textContent = 'Победа!';
+          el.resText.textContent = saved
+            ? `Собор очищен за ${formatTime(state.seconds)}. Рекорд вписан в Книгу Рекордов!`
+            : `Собор очищен за ${formatTime(state.seconds)}. Войдите в профиль, чтобы сохранять рекорды.`;
+          setTimeout(() => openModal('resultModal'), 250);
+        }
+      }
+
+      // ===== СОБЫТИЯ =====
+      el.modeStaff.addEventListener('click', () => {
+        state.mode = 'staff';
+        el.modeStaff.classList.add('active');
+        el.modeSeal.classList.remove('active');
+      });
+      el.modeSeal.addEventListener('click', () => {
+        state.mode = 'seal';
+        el.modeSeal.classList.add('active');
+        el.modeStaff.classList.remove('active');
+      });
+      el.btnRestart.addEventListener('click', initGame);
+      el.resPlayAgain.addEventListener('click', () => { closeModal('resultModal'); initGame(); });
+
+      el.btnDifficulty.addEventListener('click', () => { renderDifficultyList(); openModal('difficultyModal'); });
+      el.btnTheme.addEventListener('click', () => { renderThemeList(); openModal('themeModal'); });
+      el.btnRecords.addEventListener('click', () => { state.recordsTab = state.diffId; renderRecords(); openModal('recordsModal'); });
+      el.btnProfile.addEventListener('click', () => { renderProfile(); openModal('profileModal'); });
+
+      el.btnSound.addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        localStorage.setItem(STORE.sound, state.soundOn ? '1' : '0');
+        el.soundIconOn.style.display = state.soundOn ? '' : 'none';
+        el.soundIconOff.style.display = state.soundOn ? 'none' : '';
+      });
+
+      // Автоматический пересчёт размера поля
+      if (window.ResizeObserver) {
+        new ResizeObserver(() => resizeBoard()).observe(el.boardStage);
+      }
+      window.addEventListener('resize', resizeBoard);
+
+      // ===== СТАРТ =====
+      applyTheme(state.themeId);
+      el.soundIconOn.style.display = state.soundOn ? '' : 'none';
+      el.soundIconOff.style.display = state.soundOn ? 'none' : '';
+      updateProfileButton();
+      initGame();
+    })();
+  </script>
+</body>
+</html>
